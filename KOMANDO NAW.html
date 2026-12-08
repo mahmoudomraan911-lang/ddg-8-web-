@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KOMANDO NAW</title>
+<meta name="claude:search" content="KOMANDO NAW is a cybersecurity tool finder. Pick an operating system (Linux, Windows, Termux, Kali, antiX), search for what you need such as OSINT or web testing, and get the best-ranked tool with a copy-ready install command and launch command. Looks like a dark terminal-style directory.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#0e1a2b;--mut:#5a6a80;--line:#d3dce8;--sig:#e8590c;--tea:#0b8f84;--code:#0e1a2b;--codeink:#d8e6f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1422;--panel:#13213a;--ink:#e8eff8;--mut:#92a3bb;--line:#243556;--sig:#ff8a3d;--tea:#3ed6c6;--code:#08101d;--codeink:#cfe3f8}}
+:root[data-theme="dark"]{--bg:#0b1422;--panel:#13213a;--ink:#e8eff8;--mut:#92a3bb;--line:#243556;--sig:#ff8a3d;--tea:#3ed6c6;--code:#08101d;--codeink:#cfe3f8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;padding:18px 0 8px}
+h1{font-weight:800;font-size:clamp(2.4rem,7vw,4.4rem);line-height:.95;margin:0;letter-spacing:-.03em}
+h1 span{color:var(--sig)}
+.hero p{color:var(--mut);max-width:46ch;margin:12px 0 0}
+.hero svg{width:100%;height:auto;max-height:210px}
+.os{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.os button,.chips button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer}
+.os button[aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:#fff;font-weight:600}
+.chips button{font-size:.85rem;padding:5px 11px;border-radius:99px;color:var(--mut)}
+.chips button[aria-pressed=true]{border-color:var(--tea);color:var(--tea);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--tea);outline-offset:2px}
+.search{width:100%;font:inherit;font-size:1.1rem;padding:14px 16px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.search:focus{border-color:var(--sig)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.meta{color:var(--mut);font-size:.9rem;margin:6px 0 14px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.tool.best{border:2px solid var(--sig)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tool h2{margin:0;font-size:1.3rem}
+.tag{font-size:.8rem;color:var(--tea);font-weight:600}
+.badge{background:var(--sig);color:#fff;font-size:.78rem;padding:2px 8px;border-radius:5px;margin-left:8px;font-weight:600}
+.tool p{margin:6px 0 10px;color:var(--mut)}
+.bar{height:5px;background:var(--line);border-radius:4px;width:120px;overflow:hidden}.bar i{display:block;height:100%;background:var(--tea)}
+.row{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.lab{font-size:.78rem;color:var(--mut);margin-top:10px}
+code{flex:1;min-width:0;background:var(--code);color:var(--codeink);padding:10px 12px;border-radius:7px;font:.85rem/1.45 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;white-space:pre}
+.cp{background:var(--tea);color:#fff;border:0;border-radius:7px;padding:0 14px;font:inherit;font-weight:600;cursor:pointer;min-width:74px}
+.cp.ok{background:var(--sig)}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+.foot{color:var(--mut);font-size:.85rem;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero svg{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div>
+<h1>KOMANDO <span>NAW</span></h1>
+<p>Pick your system, type what you need, and get the best security tool with a command you can copy.</p>
+</div>
+<svg viewBox="0 0 320 200" role="img" aria-label="Network graph illustration">
+<g stroke="var(--line)" stroke-width="2"><path d="M160 100L60 40M160 100L260 45M160 100L50 150M160 100L270 150M60 40L50 150M260 45L270 150"/></g>
+<g fill="var(--panel)" stroke="var(--tea)" stroke-width="3"><circle cx="60" cy="40" r="14"/><circle cx="260" cy="45" r="14"/><circle cx="50" cy="150" r="14"/><circle cx="270" cy="150" r="14"/></g>
+<circle cx="160" cy="100" r="34" fill="var(--sig)"/>
+<path d="M148 88l18 12-18 12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 114h10" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</svg>
+</header>
+<div class="os" id="os" role="group" aria-label="Choose your system"></div>
+<input id="q" class="search" type="search" placeholder="What do you need? Example: best OSINT tool" aria-label="Search tools" autocomplete="off">
+<div class="chips" id="chips" role="group" aria-label="Categories"></div>
+<div class="meta" id="meta"></div>
+<div id="list"></div>
+<div class="foot">Use these tools only on systems you own or have written permission to test. Commands are generated for the system you choose; package names can differ between distributions, so check the tool page if a command fails.</div>
+</div>
+<script>
+// name|category|description|score|apt|pip|git or go:|winget|termux|run
+var D=`theHarvester|OSINT|Collect emails, subdomains and names from public sources|9|theharvester|||||theHarvester -h
+Sherlock|OSINT|Find a username across hundreds of social networks|9|sherlock|sherlock-project|||sherlock username
+Maigret|OSINT|Build a profile report from a username across thousands of sites|8||maigret|||maigret username
+Recon-ng|OSINT|Modular web reconnaissance framework like Metasploit for OSINT|8|recon-ng|||||recon-ng
+SpiderFoot|OSINT|Automated OSINT scans on domains, IPs, emails and names|9|spiderfoot|||||spiderfoot -l 127.0.0.1:5001
+Amass|OSINT|Map attack surface and discover subdomains|9|amass||go:github.com/owasp-amass/amass/v4/...@master|||amass enum -d example.com
+Holehe|OSINT|Check which sites an email address is registered on|7||holehe|||holehe email@example.com
+PhoneInfoga|OSINT|Gather information about phone numbers|7|||sundowndev/phoneinfoga|||phoneinfoga scan -n +1234567890
+ExifTool|OSINT|Read hidden metadata from photos, documents and videos|9|libimage-exiftool-perl||OliverBetz.ExifTool|exiftool|exiftool photo.jpg
+Shodan CLI|OSINT|Search internet-connected devices and open ports|9||shodan|||shodan init API_KEY
+Maltego|OSINT|Visual link analysis of people, domains and infrastructure|8|maltego|||||maltego
+Sublist3r|OSINT|Fast subdomain enumeration using search engines|7|sublist3r|||||sublist3r -d example.com
+Subfinder|OSINT|Passive subdomain discovery|8|subfinder||go:github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest|||subfinder -d example.com
+Nmap|Recon|Port scanner and service detector, the standard for network mapping|10|nmap|||Insecure.Nmap|nmap|nmap -sV -sC target
+Masscan|Recon|Very fast internet-scale port scanner|8|masscan||||masscan|masscan -p80,443 10.0.0.0/24 --rate 1000
+RustScan|Recon|Fast port scanner that hands results to Nmap|8|||RustScan/RustScan|||rustscan -a target
+Burp Suite|Web|Intercepting proxy for testing web applications|10|burpsuite||PortSwigger.BurpSuite.Community|||burpsuite
+OWASP ZAP|Web|Free web app scanner and proxy|9|zaproxy||ZAP.ZAP|||zaproxy
+SQLmap|Web|Detect and test SQL injection flaws automatically|10|sqlmap|sqlmap||sqlmap|sqlmap -u "http://site/page?id=1" --batch
+Nikto|Web|Web server scanner for dangerous files and old software|8|nikto||||nikto|nikto -h http://target
+Gobuster|Web|Brute force directories, DNS names and virtual hosts|8|gobuster||go:github.com/OJ/gobuster/v3@latest|||gobuster dir -u http://target -w wordlist.txt
+ffuf|Web|Fast web fuzzer for paths, parameters and headers|9|ffuf||go:github.com/ffuf/ffuf/v2@latest|||ffuf -u http://target/FUZZ -w wordlist.txt
+Nuclei|Web|Template based vulnerability scanner|9|nuclei||go:github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest|||nuclei -u http://target
+Dirsearch|Web|Web path discovery tool|7||dirsearch|||dirsearch -u http://target
+WPScan|Web|WordPress vulnerability scanner|8|wpscan|||||wpscan --url http://target
+Hashcat|Password|GPU accelerated password hash cracker|10|hashcat|||||hashcat -m 0 hash.txt wordlist.txt
+John the Ripper|Password|Classic password cracker for many hash types|9|john||||john|john --wordlist=wordlist.txt hash.txt
+Hydra|Password|Online login brute forcing for many protocols|9|hydra||||hydra|hydra -l user -P pass.txt target ssh
+Wireshark|Network|Packet capture and protocol analyzer|10|wireshark||WiresharkFoundation.Wireshark|||wireshark
+tcpdump|Network|Command line packet sniffer|8|tcpdump||||tcpdump|sudo tcpdump -i any -n
+Bettercap|Network|Network attack and monitoring framework|8|bettercap||go:github.com/bettercap/bettercap@latest|||sudo bettercap
+mitmproxy|Network|Interactive HTTPS proxy for inspecting traffic|9|mitmproxy|mitmproxy||mitmproxy|mitmproxy|mitmproxy
+Netcat|Network|Read and write data across network connections|8|netcat-traditional||||netcat-openbsd|nc -lvnp 4444
+Aircrack-ng|Wireless|Wi-Fi security auditing suite|10|aircrack-ng|||||airmon-ng
+Kismet|Wireless|Wireless network and device detector|7|kismet|||||kismet
+Wifite|Wireless|Automated Wi-Fi auditing tool|7|wifite|||||sudo wifite
+Metasploit|Exploit|Largest exploit and payload framework for authorized testing|10|metasploit-framework|||||msfconsole
+SearchSploit|Exploit|Offline search of the Exploit Database|9|exploitdb|||||searchsploit apache
+Impacket|Exploit|Python classes for working with Windows network protocols|9|python3-impacket|impacket||||impacket-smbclient
+NetExec|Exploit|Check and test Windows and Active Directory networks|8|netexec|netexec|||nxc smb target
+Pwntools|Exploit|Python toolkit for CTF and exploit development|8||pwntools|||python3 -c "from pwn import *"
+Autopsy|Forensics|Graphical digital forensics platform|8|autopsy|||||autopsy
+Volatility 3|Forensics|Analyze memory dumps|9||volatility3|||vol -f memory.raw windows.info
+Binwalk|Forensics|Find and extract files hidden in firmware and images|8|binwalk||||binwalk|binwalk -e file.bin
+Foremost|Forensics|Recover deleted files by file signatures|6|foremost|||||foremost -i disk.img
+Sleuth Kit|Forensics|Command line disk image analysis|7|sleuthkit|||||fls image.dd
+Ghidra|Reverse|NSA reverse engineering suite with decompiler|10|ghidra|||||ghidraRun
+radare2|Reverse|Command line reverse engineering framework|8|radare2||||radare2|r2 binary
+GDB|Reverse|Debugger for native programs|8|gdb||||gdb|gdb ./binary
+Frida|Reverse|Hook running apps on desktop and mobile|9||frida-tools|||frida -U -f com.app
+Apktool|Reverse|Decode and rebuild Android APK files|8|apktool||||apktool|apktool d app.apk
+JADX|Reverse|Decompile Android apps to Java|8|jadx|||||jadx-gui app.apk
+Python|Programming|Main language for security scripts and automation|10|python3||Python.Python.3.12|python|python3 --version
+Git|Programming|Version control and the way to install many tools|10|git||Git.Git|git|git --version
+Go|Programming|Language for fast security tools|8|golang||GoLang.Go|golang|go version
+Docker|Programming|Run tools and labs in containers|9|docker.io||Docker.DockerDesktop|||docker run hello-world
+VS Code|Programming|Code editor for scripts and tools|8|||Microsoft.VisualStudioCode|||code .
+Semgrep|Programming|Find bugs and vulnerabilities in source code|9||semgrep|||semgrep --config auto .
+Bandit|Programming|Security linter for Python code|7|bandit|bandit||bandit|bandit -r .
+CyberChef|Programming|Encode, decode and analyze data in the browser|9|||gchq/CyberChef|||Open https://gchq.github.io/CyberChef
+Tor|Privacy|Anonymous browsing and routing|9|tor||TorProject.TorBrowser|tor|tor
+ProxyChains|Privacy|Force any program through proxies or Tor|8|proxychains4||||proxychains-ng|proxychains4 curl ifconfig.me
+WireGuard|Privacy|Fast, modern VPN|9|wireguard||WireGuard.WireGuard|||sudo wg-quick up wg0
+VeraCrypt|Privacy|Encrypted disks and containers|9|veracrypt||IDRIX.VeraCrypt|||veracrypt
+KeePassXC|Privacy|Offline password manager|9|keepassxc||KeePassXCTeam.KeePassXC|||keepassxc
+GnuPG|Privacy|Encrypt and sign files and email|8|gnupg||||gnupg|gpg --gen-key`;
+var T=D.split("\n").map(function(l){var f=l.split("|");return{n:f[0],c:f[1],d:f[2],s:+f[3],k:f[4],p:f[5],g:f[6],w:f[7],t:f[8],r:f[9]}});
+var OS=[["kali","Kali Linux"],["linux","Linux"],["antix","antiX"],["termux","Termux"],["windows","Windows"]];
+var st={os:"kali",cat:"All",q:""};
+var STOP="best tool tools i need for the a to find me what want good top of my and".split(" ");
+function $(i){return document.getElementById(i)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function install(t,os){
+ var gi=function(){return t.g.indexOf("go:")==0?"go install "+t.g.slice(3):"git clone https://github.com/"+t.g+".git"};
+ if(os=="windows"){
+  if(t.w)return"winget install -e --id "+t.w;
+  if(t.p)return"pip install "+t.p;
+  if(t.g)return gi();
+  return"wsl --install -d kali-linux\n# then inside WSL:\nsudo apt update && sudo apt install -y "+(t.k||t.n.toLowerCase())}
+ if(os=="termux"){
+  if(t.t)return"pkg update && pkg install -y "+t.t;
+  if(t.p)return"pkg install -y python && pip install "+t.p;
+  if(t.g)return t.g.indexOf("go:")==0?"pkg install -y golang && "+gi():gi();
+  return"# No native Termux package. Use proot-distro:\npkg install -y proot-distro && proot-distro install debian"}
+ if(t.k)return"sudo apt update && sudo apt install -y "+t.k;
+ if(t.p)return"sudo apt install -y pipx && pipx install "+t.p;
+ if(t.g)return gi();
+ return"# Install from the official site"}
+function run(t,os){return t.r||t.n.toLowerCase()}
+function rank(){
+ var terms=st.q.toLowerCase().split(/\s+/).filter(function(x){return x&&STOP.indexOf(x)<0});
+ var out=T.filter(function(t){return st.cat=="All"||t.c==st.cat}).map(function(t){
+  var m=0,h=(t.n+" "+t.c+" "+t.d).toLowerCase();
+  terms.forEach(function(w){if(t.n.toLowerCase().indexOf(w)>=0)m+=5;if(t.c.toLowerCase().indexOf(w)>=0)m+=4;if(h.indexOf(w)>=0)m+=2});
+  return{t:t,m:m,v:m*2+t.s}}).filter(function(x){return!terms.length||x.m>0});
+ out.sort(function(a,b){return b.v-a.v});return{list:out,has:terms.length>0}}
+function render(){
+ var r=rank(),h="";
+ r.list.forEach(function(x,i){var t=x.t,ins=install(t,st.os),rn=run(t,st.os);
+  h+='<article class="tool'+(r.has&&i==0?" best":"")+'"><div class="top"><h2>'+esc(t.n)+(r.has&&i==0?'<span class="badge">Best match</span>':"")+'</h2><span class="tag">'+t.c+'</span></div><p>'+esc(t.d)+'</p><div class="bar" title="Rating '+t.s+'/10"><i style="width:'+t.s*10+'%"></i></div>'
+  +'<div class="lab">Install</div><div class="row"><code>'+esc(ins)+'</code><button class="cp" data-c="'+encodeURIComponent(ins)+'">Copy</button></div>'
+  +'<div class="lab">Open</div><div class="row"><code>'+esc(rn)+'</code><button class="cp" data-c="'+encodeURIComponent(rn)+'">Copy</button></div></article>'});
+ $("list").innerHTML=h||'<div class="empty">No tools match. Try a broader word like web, wifi, password or osint.</div>';
+ $("meta").textContent=r.list.length+" of "+T.length+" tools for "+OS.filter(function(o){return o[0]==st.os})[0][1]}
+function btns(){
+ $("os").innerHTML=OS.map(function(o){return'<button aria-pressed="'+(st.os==o[0])+'" data-os="'+o[0]+'">'+o[1]+"</button>"}).join("");
+ var cats=["All"].concat(T.map(function(t){return t.c}).filter(function(c,i,a){return a.indexOf(c)==i}));
+ $("chips").innerHTML=cats.map(function(c){return'<button aria-pressed="'+(st.cat==c)+'" data-cat="'+c+'">'+c+"</button>"}).join("")}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.os){st.os=b.dataset.os;btns();render()}
+ else if(b.dataset.cat){st.cat=b.dataset.cat;btns();render()}
+ else if(b.dataset.c){var s=decodeURIComponent(b.dataset.c);
+  var done=function(){b.textContent="Copied";b.classList.add("ok");setTimeout(function(){b.textContent="Copy";b.classList.remove("ok")},1400)};
+  var fb=function(){var a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove();done()};
+  try{navigator.clipboard.writeText(s).then(done,fb)}catch(x){fb()}}});
+$("q").addEventListener("input",function(e){st.q=e.target.value;render()});
+btns();render();
+</script>
+</body>
+</html>
